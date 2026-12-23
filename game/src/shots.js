@@ -151,16 +151,20 @@ function stageDriftShowcase(game, seed) {
     kart.driftCharge = spot.tier >= 0 ? 1.1 : 0.3;
     kart.driftTier = spot.tier;
   });
+  // A fifth rival racing wheel-to-wheel just up the inside, boost lit — the overtake in progress that
+  // makes the cover read as a race, not a parade.
   const shoulder = rivals[4];
-  placeKart(shoulder, track, apex - 3, 0.12, 1.0, 2);
-  shoulder.yaw = 0.34;
-  shoulder.steer = 0.6;
+  placeKart(shoulder, track, apex + 9, -0.32, 0.99, 2);
+  shoulder.yaw = 0.3;
+  shoulder.steer = 0.55;
   shoulder.driftActive = true;
   shoulder.driftDirection = 1;
   shoulder.driftCharge = 1.9;
   shoulder.driftTier = 1;
   shoulder.boostTimer = 0.5;
   shoulder.boostKind = 'drift';
+  // Guarantee an item crate reads on the road ahead, whatever the circuit scatter did.
+  track.crates.push({ segment: wrapIndex(apex + 6, track.segmentCount), offset: 0.26, active: true, respawnTimer: 0, spin: 0.6 });
   for (const kart of race.karts) kart.lapStartSeconds = race.elapsed - 14.6;
   updateRacePositions(race);
   settleCameraAndEffects(game, { driftFrames: 8, pullBack: 150, lift: 70 });

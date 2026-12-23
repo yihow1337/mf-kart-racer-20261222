@@ -80,14 +80,20 @@ function totalBytes(dir: string, files: string[]): number {
 stageDirectory('game');
 stageDirectory('screenshots');
 
+// A friendly heads-up before the library's own hard check: the gate wants 3 or 4 screenshots, the
+// first by name the cover. This never changes the output, it only makes a local run easier to read.
+const stagedShots = listFilesUnder(join(outputDir, 'screenshots'));
+if (stagedShots.length < 3 || stagedShots.length > 4) {
+  console.warn(`main.ts: screenshots/ has ${stagedShots.length} files; the gate wants 3 or 4 (cover first by name).`);
+}
+
 try {
   const dossier = buildDossier(outputDir, gateCaps);
   writeFileSync(join(outputDir, 'dossier.json'), dossier);
   const gameFiles = listFilesUnder(join(outputDir, 'game'));
-  const shots = listFilesUnder(join(outputDir, 'screenshots'));
   console.log(
     `SOLARA KART GP handed in: ${gameFiles.length} game files (${totalBytes(join(outputDir, 'game'), gameFiles)} bytes), ` +
-      `${shots.length} screenshots (cover ${shots[0] ?? 'none'}), dossier.json ${dossier.byteLength} bytes.`,
+      `${stagedShots.length} screenshots (cover ${stagedShots[0] ?? 'none'}), dossier.json ${dossier.byteLength} bytes.`,
   );
 } catch (error) {
   if (!(error instanceof DossierError)) throw error;
